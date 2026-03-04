@@ -1,101 +1,41 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  --color-tier-social: #34d399;
-  --color-tier-strangers: #facc15;
-  --color-tier-texting: #f97316;
-  --color-tier-danger: #ef4444;
-  --color-tier-hazard: #dc2626;
-  --color-tier-call: #a1a1aa;
-  --color-tier-dead: #b91c1c;
-
-  --color-surface: #111113;
-  --color-surface-raised: #19191c;
-  --color-border: #232326;
-  --color-muted: #71717a;
-}
-
-@keyframes shake {
-
-  0%,
-  100% {
-    transform: translateX(0);
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  10%,
-  30%,
-  50%,
-  70%,
-  90% {
-    transform: translateX(-2px);
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: #09090b;
+    color: #fafafa;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    user-select: none;
   }
 
-  20%,
-  40%,
-  60%,
-  80% {
-    transform: translateX(2px);
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
   }
 }
 
-@keyframes pulse-glow {
-
-  0%,
-  100% {
-    opacity: 0.6;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes meter-fill {
-  from {
-    transform: scaleY(0);
-  }
-
-  to {
-    transform: scaleY(var(--fill));
-  }
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html,
-body,
-#root {
-  height: 100%;
-  background: #09090b;
-  color: #fafafa;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  user-select: none;
-}
-
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-input[type="number"] {
-  -moz-appearance: textfield;
-}
-
-/* Safe area insets for notch devices */
-@supports (padding: env(safe-area-inset-bottom)) {
+@layer utilities {
   .safe-bottom {
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
